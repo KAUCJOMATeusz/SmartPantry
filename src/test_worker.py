@@ -38,7 +38,7 @@ def test_expiry_worker() -> None:
         assert len(alerts) > 0, "Brak alertów w kolejce."
         print(f"2. Kolejka powiadomień: odebrano {len(alerts)} alertów.")
 
-        threat_count = worker.get_threatened_count()
+        threat_count = worker.get_status()
         assert threat_count >= 1, "Niepoprawny licznik zagrożeń pod zamkiem Lock!"
         print(f"3. Ochrona stanu: liczba monitorowanych zagrożeń wynosi {threat_count}.")
 
