@@ -1,13 +1,12 @@
-        import json
-        import sqlite3
-        import tempfile
-        from pathlib import Path
+import sqlite3
+import tempfile
+from pathlib import Path
 
-        from database import PantryRepository, get_connection
-        from migrate import migrate_from_json
+from database import PantryRepository, get_connection
+from migrate import migrate_from_json
 
 
-        def test_all() -> None:
+def test_all() -> None:
             print("=== START AUTOTESTÓW BAZY DANYCH (SMARTPANTRY) ===\n")
 
             conn = get_connection(":memory:")
@@ -82,3 +81,31 @@
 
         if __name__ == "__main__":
             test_all()
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
