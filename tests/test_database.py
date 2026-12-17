@@ -70,3 +70,15 @@ def test_migrate_from_json(db_conn: sqlite3.Connection, tmp_path: Path) -> None:
 
     migrated_count = migrate_from_json(db_conn, tmp_json)
     assert migrated_count == 1
+
+def test_shelves_occupancy_report_approx(repo: PantryRepository) -> None:
+    repo.save_shelf_with_products(
+        "Spiżarnia",
+        "Kuchnia",
+        [
+            {"name": "Mąka", "quantity": 0.333, "unit": "kg", "exp_date": "2027-01-01"},
+            {"name": "Cukier", "quantity": 0.667, "unit": "kg", "exp_date": "2027-01-01"},
+        ],
+    )
+    report = repo.get_shelves_occupancy_report()
+    assert report[0]["total_quantity"] == pytest.approx(1.0, rel=1e-6)
