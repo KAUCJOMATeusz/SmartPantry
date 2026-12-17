@@ -4,15 +4,15 @@
     <option name="autoReloadType" value="SELECTIVE" />
   </component>
   <component name="ChangeListManager">
-    <list default="true" id="159007ec-0492-4d74-ac58-503faa73c555" name="Changes" comment="Dodanie klasy SmartPantryPipeline">
-      <change afterPath="$PROJECT_DIR$/tests/conftest.py" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/tests/test_database.py" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/tests/test_worker.py" afterDir="false" />
+    <list default="true" id="159007ec-0492-4d74-ac58-503faa73c555" name="Changes" comment="test">
+      <change afterPath="$PROJECT_DIR$/pytest.ini" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/src/test_pipeline.py" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/tests/test_pipeline.py" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/.idea/SmartPantry.iml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/SmartPantry.iml" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/workspace.xml" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/test_database.py" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/test_manager.py" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/test_models.py" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/test_worker.py" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/data/smartpantry.db" beforeDir="false" afterPath="$PROJECT_DIR$/src/data/smartpantry.db" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main.py" beforeDir="false" afterPath="$PROJECT_DIR$/src/main.py" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/pipeline.py" beforeDir="false" afterPath="$PROJECT_DIR$/src/pipeline.py" afterDir="false" />
     </list>
     <option name="SHOW_DIALOG" value="false" />
     <option name="HIGHLIGHT_CONFLICTS" value="true" />
@@ -44,67 +44,70 @@
 }</component>
   <component name="GithubPullRequestsUISettings">{
   &quot;selectedUrlAndAccountId&quot;: {
-    &quot;url&quot;: &quot;https://github.com/KAUCJOMATeusz/SmartPantry.git&quot;,
-    &quot;accountId&quot;: &quot;c801efec-b1d7-4610-8e38-9b36c8b988be&quot;
+    &quot;url&quot;: &quot;https://github.com/KAUCJOMATeusz/SmartPantry&quot;,
+    &quot;accountId&quot;: &quot;0cba261e-d0aa-4900-94a6-365f1cb23b5a&quot;
   }
 }</component>
+  <component name="HighlightingSettingsPerFile">
+    <setting file="file://$PROJECT_DIR$/src/test_worker.py" root0="FORCE_HIGHLIGHTING" />
+  </component>
   <component name="NextEditCompletionFeaturesState">
     <decayedCancelled>
-      <entry key="MS100" value="1.582366793234228" />
-      <entry key="MS500" value="1.8975100506672615" />
-      <entry key="S2" value="1.9733304991012481" />
-      <entry key="S5" value="1.9972866358077475" />
-      <entry key="S10" value="2.15732320188154" />
-      <entry key="S30" value="3.448484543396956" />
-      <entry key="S60" value="5.056244237176016" />
-      <entry key="M2" value="8.809283848144592" />
-      <entry key="M5" value="19.69156900762118" />
-      <entry key="M10" value="30.1046132404427" />
-      <entry key="M15" value="35.84667746091461" />
-      <entry key="M30" value="43.73096075429041" />
-      <entry key="H1" value="48.836155951670776" />
-      <entry key="H2" value="51.76911776320114" />
-      <entry key="H4" value="53.34498379663791" />
-      <entry key="D1" value="54.71845595232973" />
-      <entry key="W1" value="54.95963678161072" />
+      <entry key="MS100" value="1.0" />
+      <entry key="MS500" value="1.0" />
+      <entry key="S2" value="1.0" />
+      <entry key="S5" value="1.0" />
+      <entry key="S10" value="1.0" />
+      <entry key="S30" value="1.0" />
+      <entry key="S60" value="1.0" />
+      <entry key="M2" value="1.0" />
+      <entry key="M5" value="1.0" />
+      <entry key="M10" value="1.0" />
+      <entry key="M15" value="1.0" />
+      <entry key="M30" value="1.0" />
+      <entry key="H1" value="1.0" />
+      <entry key="H2" value="1.0" />
+      <entry key="H4" value="1.0" />
+      <entry key="D1" value="1.0" />
+      <entry key="W1" value="1.0" />
     </decayedCancelled>
     <decayedSelected>
       <entry key="MS100" value="0.0" />
-      <entry key="MS500" value="1.5519446388485804E-138" />
-      <entry key="S2" value="3.5295477057982595E-35" />
-      <entry key="S5" value="1.6561040624406173E-14" />
-      <entry key="S10" value="1.2868970675390542E-7" />
-      <entry key="S30" value="0.00504871982390502" />
-      <entry key="S60" value="0.07105434415927725" />
-      <entry key="M2" value="0.2665602073815168" />
-      <entry key="M5" value="0.5892751499394583" />
-      <entry key="M10" value="0.76764259257773" />
-      <entry key="M15" value="0.8383770391769275" />
-      <entry key="M30" value="0.9156293131922587" />
-      <entry key="H1" value="0.956885214219688" />
-      <entry key="H2" value="0.9782050982384464" />
-      <entry key="H4" value="0.9890425158902149" />
-      <entry key="D1" value="0.9981653584299662" />
-      <entry key="W1" value="0.9997377020366804" />
+      <entry key="MS500" value="0.0" />
+      <entry key="S2" value="0.0" />
+      <entry key="S5" value="0.0" />
+      <entry key="S10" value="0.0" />
+      <entry key="S30" value="0.0" />
+      <entry key="S60" value="0.0" />
+      <entry key="M2" value="0.0" />
+      <entry key="M5" value="0.0" />
+      <entry key="M10" value="0.0" />
+      <entry key="M15" value="0.0" />
+      <entry key="M30" value="0.0" />
+      <entry key="H1" value="0.0" />
+      <entry key="H2" value="0.0" />
+      <entry key="H4" value="0.0" />
+      <entry key="D1" value="0.0" />
+      <entry key="W1" value="0.0" />
     </decayedSelected>
     <decayedShown>
-      <entry key="MS100" value="0.5826694562469084" />
-      <entry key="MS500" value="1.0952943759636238" />
-      <entry key="S2" value="1.6402108906374384" />
-      <entry key="S5" value="1.8475945253764015" />
-      <entry key="S10" value="2.078596987634174" />
-      <entry key="S30" value="3.4232607940173714" />
-      <entry key="S60" value="5.106482672213959" />
-      <entry key="M2" value="9.053787614365085" />
-      <entry key="M5" value="20.258205850213255" />
-      <entry key="M10" value="30.855364774480467" />
-      <entry key="M15" value="36.6720694969434" />
-      <entry key="M30" value="44.639067286908805" />
-      <entry key="H1" value="49.78898442933443" />
-      <entry key="H2" value="52.74521526135373" />
-      <entry key="H4" value="54.332951981214784" />
-      <entry key="D1" value="55.7164393401117" />
-      <entry key="W1" value="55.95934841559214" />
+      <entry key="MS100" value="0.5358867312681466" />
+      <entry key="MS500" value="0.8827029962906549" />
+      <entry key="S2" value="0.969289816935065" />
+      <entry key="S5" value="0.9876008614453725" />
+      <entry key="S10" value="0.9937810933225548" />
+      <entry key="S30" value="0.9979227189990506" />
+      <entry key="S60" value="0.998960819551523" />
+      <entry key="M2" value="0.9994802747185775" />
+      <entry key="M5" value="0.9997920774647191" />
+      <entry key="M10" value="0.9998960333278251" />
+      <entry key="M15" value="0.9999306876841536" />
+      <entry key="M30" value="0.9999653432415313" />
+      <entry key="H1" value="0.9999826714706267" />
+      <entry key="H2" value="0.9999913356977783" />
+      <entry key="H4" value="0.9999956678395053" />
+      <entry key="D1" value="0.9999992779719475" />
+      <entry key="W1" value="0.9999998968531034" />
     </decayedShown>
   </component>
   <component name="ProblemsViewState">
@@ -128,7 +131,6 @@
     &quot;ModuleVcsDetector.initialDetectionPerformed&quot;: &quot;true&quot;,
     &quot;Python.database.executor&quot;: &quot;Run&quot;,
     &quot;Python.main.executor&quot;: &quot;Run&quot;,
-    &quot;Python.pipeline.executor&quot;: &quot;Run&quot;,
     &quot;Python.services.executor&quot;: &quot;Run&quot;,
     &quot;Python.storage.executor&quot;: &quot;Run&quot;,
     &quot;Python.test_database.executor&quot;: &quot;Run&quot;,
@@ -151,7 +153,7 @@
     &quot;nodejs_package_manager_path&quot;: &quot;npm&quot;,
     &quot;python.packages.toolwindow.project.migrated.to.right.top.v2&quot;: &quot;true&quot;,
     &quot;run.code.analysis.last.selected.profile&quot;: &quot;aDefault&quot;,
-    &quot;settings.editor.selected.configurable&quot;: &quot;preferences.pluginManager&quot;
+    &quot;settings.editor.selected.configurable&quot;: &quot;com.intellij.minimap&quot;
   },
   &quot;keyToStringList&quot;: {
     &quot;DatabaseDriversLRU&quot;: [
@@ -164,8 +166,7 @@
       <recent name="C:\Users\Patryk\PycharmProjects\SmartPantry" />
     </key>
     <key name="MoveFile.RECENT_KEYS">
-      <recent name="C:\Users\mateu\PycharmProjects\SmartPantry" />
-      <recent name="C:\Users\mateu\PycharmProjects\SmartPantry\src" />
+      <recent name="C:\Users\patry\PycharmProjects\SmartPantry" />
       <recent name="C:\Users\Patryk\PycharmProjects\SmartPantry\src" />
     </key>
   </component>
@@ -183,9 +184,9 @@
       <option name="IS_MODULE_SDK" value="true" />
       <option name="ADD_CONTENT_ROOTS" value="true" />
       <option name="ADD_SOURCE_ROOTS" value="true" />
-      <option name="DEBUG_JUST_MY_CODE" value="true" />
       <EXTENSION ID="PythonCoverageRunConfigurationExtension" runner="coverage.py" />
       <option name="RUN_TOOL" value="" />
+      <option name="RUN_AS_SCRIPT" value="" />
       <option name="SCRIPT_NAME" value="$PROJECT_DIR$/src/main.py" />
       <option name="PARAMETERS" value="" />
       <option name="SHOW_COMMAND_LINE" value="false" />
@@ -208,9 +209,9 @@
       <option name="IS_MODULE_SDK" value="true" />
       <option name="ADD_CONTENT_ROOTS" value="true" />
       <option name="ADD_SOURCE_ROOTS" value="true" />
-      <option name="DEBUG_JUST_MY_CODE" value="true" />
       <EXTENSION ID="PythonCoverageRunConfigurationExtension" runner="coverage.py" />
       <option name="RUN_TOOL" value="" />
+      <option name="RUN_AS_SCRIPT" value="" />
       <option name="SCRIPT_NAME" value="$PROJECT_DIR$/src/storage.py" />
       <option name="PARAMETERS" value="" />
       <option name="SHOW_COMMAND_LINE" value="false" />
@@ -233,9 +234,9 @@
       <option name="IS_MODULE_SDK" value="true" />
       <option name="ADD_CONTENT_ROOTS" value="true" />
       <option name="ADD_SOURCE_ROOTS" value="true" />
-      <option name="DEBUG_JUST_MY_CODE" value="true" />
       <EXTENSION ID="PythonCoverageRunConfigurationExtension" runner="coverage.py" />
       <option name="RUN_TOOL" value="" />
+      <option name="RUN_AS_SCRIPT" value="" />
       <option name="SCRIPT_NAME" value="$PROJECT_DIR$/src/test_database.py" />
       <option name="PARAMETERS" value="" />
       <option name="SHOW_COMMAND_LINE" value="false" />
@@ -258,9 +259,9 @@
       <option name="IS_MODULE_SDK" value="true" />
       <option name="ADD_CONTENT_ROOTS" value="true" />
       <option name="ADD_SOURCE_ROOTS" value="true" />
-      <option name="DEBUG_JUST_MY_CODE" value="true" />
       <EXTENSION ID="PythonCoverageRunConfigurationExtension" runner="coverage.py" />
       <option name="RUN_TOOL" value="" />
+      <option name="RUN_AS_SCRIPT" value="" />
       <option name="SCRIPT_NAME" value="$PROJECT_DIR$/src/test_models.py" />
       <option name="PARAMETERS" value="" />
       <option name="SHOW_COMMAND_LINE" value="false" />
@@ -282,7 +283,7 @@
   <component name="SharedIndexes">
     <attachedChunks>
       <set>
-        <option value="bundled-python-sdk-73a66231627c-5bd6d13a2a75-com.jetbrains.pycharm.pro.sharedIndexes.bundled-PY-262.10968.92" />
+        <option value="bundled-python-sdk-342d7f33e45b-e0583fc556d1-com.jetbrains.pycharm.pro.sharedIndexes.bundled-PY-263.7307.351" />
       </set>
     </attachedChunks>
   </component>
@@ -304,7 +305,8 @@
       <workItem from="1793896624526" duration="5816000" />
       <workItem from="1794337598721" duration="30000" />
       <workItem from="1794337651651" duration="11000" />
-      <workItem from="1796562099674" duration="204000" />
+      <workItem from="1796562099674" duration="870000" />
+      <workItem from="1796918944084" duration="3168000" />
     </task>
     <task id="LOCAL-00001" summary="init">
       <option name="closed" value="true" />
@@ -530,13 +532,13 @@
       <option name="project" value="LOCAL" />
       <updated>1795716729468</updated>
     </task>
-    <task id="LOCAL-00029" summary="Dodanie klasy SmartPantryPipeline">
+    <task id="LOCAL-00029" summary="test">
       <option name="closed" value="true" />
-      <created>1796924939330</created>
+      <created>1796562479917</created>
       <option name="number" value="00029" />
       <option name="presentableId" value="LOCAL-00029" />
       <option name="project" value="LOCAL" />
-      <updated>1796924939330</updated>
+      <updated>1796562479917</updated>
     </task>
     <option name="localTasksCounter" value="30" />
     <servers />
@@ -595,12 +597,14 @@
     <MESSAGE value="zaimplementowanie funkcji w main" />
     <MESSAGE value="poprawki" />
     <MESSAGE value="live patching" />
-    <MESSAGE value="Dodanie klasy SmartPantryPipeline" />
-    <option name="LAST_COMMIT_MESSAGE" value="Dodanie klasy SmartPantryPipeline" />
+    <MESSAGE value="test" />
+    <option name="LAST_COMMIT_MESSAGE" value="test" />
   </component>
   <component name="com.intellij.coverage.CoverageDataManagerImpl">
     <SUITE FILE_PATH="coverage/SmartPantry$storage.coverage" NAME="storage Coverage Results" MODIFIED="1792930611011" SOURCE_PROVIDER="com.intellij.coverage.DefaultCoverageFileProvider" RUNNER="coverage.py" COVERAGE_BY_TEST_ENABLED="false" COVERAGE_TRACING_ENABLED="false" WORKING_DIRECTORY="$PROJECT_DIR$/src" />
-    <SUITE FILE_PATH="coverage/SmartPantry$main.coverage" NAME="main Coverage Results" MODIFIED="1796561861105" SOURCE_PROVIDER="com.intellij.coverage.DefaultCoverageFileProvider" RUNNER="coverage.py" COVERAGE_BY_TEST_ENABLED="false" COVERAGE_TRACING_ENABLED="false" WORKING_DIRECTORY="$PROJECT_DIR$/src" />
+    <SUITE FILE_PATH="coverage/SmartPantry$test_database.coverage" NAME="test_database Coverage Results" MODIFIED="1796922172788" SOURCE_PROVIDER="com.intellij.coverage.DefaultCoverageFileProvider" RUNNER="coverage.py" COVERAGE_BY_TEST_ENABLED="false" COVERAGE_TRACING_ENABLED="false" WORKING_DIRECTORY="$PROJECT_DIR$/src" />
+    <SUITE FILE_PATH="coverage/SmartPantry$test_worker.coverage" NAME="test_worker Coverage Results" MODIFIED="1796919815343" SOURCE_PROVIDER="com.intellij.coverage.DefaultCoverageFileProvider" RUNNER="coverage.py" COVERAGE_BY_TEST_ENABLED="false" COVERAGE_TRACING_ENABLED="false" WORKING_DIRECTORY="$PROJECT_DIR$/src" />
+    <SUITE FILE_PATH="coverage/SmartPantry$main.coverage" NAME="main Coverage Results" MODIFIED="1796919798712" SOURCE_PROVIDER="com.intellij.coverage.DefaultCoverageFileProvider" RUNNER="coverage.py" COVERAGE_BY_TEST_ENABLED="false" COVERAGE_TRACING_ENABLED="false" WORKING_DIRECTORY="$PROJECT_DIR$/src" />
     <SUITE FILE_PATH="coverage/SmartPantry$services.coverage" NAME="services Coverage Results" MODIFIED="1792083400374" SOURCE_PROVIDER="com.intellij.coverage.DefaultCoverageFileProvider" RUNNER="coverage.py" COVERAGE_BY_TEST_ENABLED="false" COVERAGE_TRACING_ENABLED="false" WORKING_DIRECTORY="$PROJECT_DIR$/src" />
     <SUITE FILE_PATH="coverage/SmartPantry$validators.coverage" NAME="validators Coverage Results" MODIFIED="1791918464213" SOURCE_PROVIDER="com.intellij.coverage.DefaultCoverageFileProvider" RUNNER="coverage.py" COVERAGE_BY_TEST_ENABLED="false" COVERAGE_TRACING_ENABLED="false" WORKING_DIRECTORY="$PROJECT_DIR$/src" />
     <SUITE FILE_PATH="coverage/SmartPantry$test_models.coverage" NAME="test_models Coverage Results" MODIFIED="1793902229261" SOURCE_PROVIDER="com.intellij.coverage.DefaultCoverageFileProvider" RUNNER="coverage.py" COVERAGE_BY_TEST_ENABLED="false" COVERAGE_TRACING_ENABLED="false" WORKING_DIRECTORY="$PROJECT_DIR$/src" />

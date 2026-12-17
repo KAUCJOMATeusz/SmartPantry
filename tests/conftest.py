@@ -1,34 +1,23 @@
-from pathlib import Path
 import sqlite3
+from pathlib import Path
 import pytest
-
-from database import PantryRepository, get_connection
+from database import get_connection, PantryRepository
 
 
 @pytest.fixture
-def db_path(tmp_path: Path):
+def db_path(tmp_path: Path) -> Path:
     path = tmp_path / "test_smartpantry.db"
     conn = get_connection(str(path))
-    try:
-        PantryRepository(conn)
-    finally:
-        conn.close()
-
-    yield path
-
-    for suffix in ("", "-wal", "-shm"):
-        candidate = Path(f"{path}{suffix}")
-        if candidate.exists():
-            candidate.unlink(missing_ok=True)
+    PantryRepository(conn)
+    conn.close()
+    return path
 
 
 @pytest.fixture
 def db_conn(db_path: Path):
     conn = get_connection(str(db_path))
-    try:
-        yield conn
-    finally:
-        conn.close()
+    yield conn
+    conn.close()
 
 
 @pytest.fixture

@@ -197,10 +197,12 @@ class StockUpdater(threading.Thread):
                     if len(batch) >= self._batch_size:
                         self._flush(conn, batch)
 
+
                 except Exception as exc:
                     with self._lock:
                         self._errors += 1
-                    self._alerts.put(f"Odrzucono, błąd walidacji {item!r}: {exc}")
+                        err_num = self._errors
+                    self._alerts.put(f"[BŁĄD #{err_num} OD STARTU] Odrzucono {item!r}: {exc}")
                 finally:
                     self._inbox.task_done()
 
