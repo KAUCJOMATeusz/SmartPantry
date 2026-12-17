@@ -1,14 +1,16 @@
-# Sprawozdanie z Zadania Laboratoryjnego nr 1, 2, 3
+# Sprawozdanie z Zadania Laboratoryjnego nr 1, 2, 3, 4, 5
 **Przedmiot:** Programowanie w języku Python (`IwIK-S1`)  
 **Projekt:** SmartPantry  
 **Zespół (Autorzy):** 
 1. Patryk Cisek (nr albumu: 164820) – login Git: PatrykC890  
-2. Mateusz Garwacki (nr albumu: 164828 ) – login Git:   KAUCJOMATeusz  
+2. Mateusz Garwacki (nr albumu: 164828 ) – login Git: KAUCJOMATeusz  
 
 **Data oddania:**  
 [Etap 1] 15.10.2026  
 [Etap 2] 29.10.2026  
 [Etap 3] 12.11.2026
+[Etap 4] 26.11.2026
+[Etap 5] 10.12.2026
 
 ---
 
@@ -20,6 +22,10 @@
 [Etap 3] W trzecim etapie przebudowaliśmy aplikację tak, aby zamiast zwykłych słowników (`dict`) korzystała z obiektów i klas. Dodaliśmy mechanizmy pilnujące poprawności danych – program sam sprawdza teraz, czy wpisana jednostka miary jest dozwolona, oraz pilnuje, by na jednej półce nie pojawiły się dwa produkty o tym samym numerze ID. 
 Usprawniliśmy także wyświetlanie i sortowanie. Dzięki dodaniu metod porównujących produkty (`__lt__`), spiżarnia sama układa zawartość od tych rzeczy, którym najszybciej kończy się termin ważności. Dodatkowo zastosowaliśmy liczenie dni do końca przydatności – użytkownik wpisuje tylko zwykłą datę przydatności, a program sam wylicza ilość pozostałych dni.
 Wprowadziliśmy dziedziczenia i polimorfizm, przebudowaliśmy klasę FoodProduct na klasę abstrakcyjną. Wprowadziliśmy także klasę menedżera, która zarządza całą kolekcją
+
+[Etap 4]  Celem tego etapu było przejście z zapisu w płaskich plikach JSON na relacyjną bazę danych SQLite (`sqlite3`), zapewniającą pełną transakcyjność, indeksowanie danych oraz walidację integralności bezpośrednio na poziomie silnika bazy. Zaprojektowaliśmy schemat DDL z relacją 1:N pomiędzy półkami (`pantry_shelves`) a produktami (`food_products`), wdrożyliśmy wzorzec Repozytorium (`PantryRepository`) oddzielający zapytania SQL od logiki aplikacji, napisaliśmy skrypt migracji dotychczasowych danych z pliku JSON oraz zestaw autotestów weryfikujących więzy integralności. 
+
+[Etap 5]  [Etap 5] Celem tego etapu było wprowadzenie do aplikacji współbieżności oraz wielowątkowego potoku przetwarzania danych (wzorzec Producent–Konsument) z bezpiecznym zapisem do bazy SQLite. Stworzyliśmy wątek monitorujący w tle (`ExpiryMonitorWorker`), który cyklicznie sprawdza daty ważności produktów bez blokowania interfejsu użytkownika, oraz rozbudowaliśmy system o potok dostaw (`SmartPantryPipeline`). Połączyliśmy w nim dwa źródła danych: wątek skanera dostaw oraz ręczne dodawanie z menu CLI z konsumentem (`StockUpdater`) za pomocą ograniczonej kolejki. Wdrożyliśmy obsługę błędnych rekordów bez przerywania pracy wątku oraz łagodne zamykanie wątków od źródła do ujścia.
 
 ## 2. Architektura Rozwiązania i Struktura Modułów
 [Etap 1]
@@ -45,6 +51,21 @@ W tym etapie stworzyliśmy nowy plik na modele danych i dostosowaliśmy resztę 
 * `src/services.py` - Dostosowany do wyświetlania tabeli z właściwości obiektów, wprowadzoana szersza tabela z wyliczonymi dniami do przeterminowania.
 * `src/menager.py` - Zawiera klasę która oddziela logikę zarządzania produktami i zapisem plików
 * `src/test_menager` - Zestaw autotestów sprawdzający blokadę klasy abstrakcyjnej, walidację podklas, sortowanie priorytetów oraz odczyt polimorficzny z pliku JSON.
+
+[Etap 4]
+W tym etapie rozbudowaliśmy projekt o warstwę bazodanową oraz skrypty migracyjne i testowe:
+* `src/database.py` - Odpowiada za połączenie z bazą danych, utworzenie tabel `pantry_shelves` i `food_products`
+* `src/test_database.py` - Zestaw automatycznych testów sprawdzających działanie programu z bazą danych
+* `src/main.py` -  Główny plik programu został podpięty pod bazę danych
+* `src/migrate.py` - Skrypt, który jednorazowo przenosi stare dane z pliku pantry_stock.json do nowej bazy SQLite, a po wszystkim zmienia nazwę starego pliku na .json.bak
+* `src/menager.py` - Zaktualizowany menedżer, który do zarządzania produktami wykorzystuje teraz bazę danych zamiast plików JSON.
+
+[Etap 5]
+W tym etapie rozbudowaliśmy aplikację o obsługę wątków w tle, wielowątkowy potok Producent–Konsument oraz deterministyczne autotesty współbieżne:
+* `src/worker.py` - Zawiera klasę `ExpiryMonitorWorker`, która uruchamia osobny wątek roboczy sprawdzający daty ważności w bazie SQLit i wysyła powiadomienia do kolejki
+* `src/test_worker.py` - Zestaw testów weryfikujących uruchomienie wątku, bezpieczne odbieranie komunikatów bez duplikatów oraz natychmiastowe wygaszenie wątku (< 0.5 s).
+* `src/pipeline.py` - Zawiera klasę `SmartPantryPipeline`, która łączy wątek skanera dostaw oraz formularz CLI przez kolejkę z konsumentem zapisującym dane do SQLite i zarządza łagodnym wygaszaniem wszystkich wątków.
+* `src/test_pipeline.py` - Zestaw testów weryfikujących bilans rekordów (`wyprodukowano = zapisano + błędy`), odporność wątku na błędne dane, obsługę przepełnienia kolejki (`queue.Full`) oraz całkowite wygaszenie wszystkich wątków roboczych po zamknięciu.
 
 ---
 
@@ -119,6 +140,67 @@ DEFAULT_STOCK = [
 
 **Uzasadnienie wyboru**
 Ta metoda pozwala na automatyczne sortowanie listy produktów za pomocą zwykłego polecenia `.sort()`. Dzięki temu, że w jednej krotce połączyliśmy dni ważności i nazwę, Python sam ustawia na początku listy te produkty, które najszybciej się zepsują, a przy tej samej dacie układa je alfabetycznie.
+
+
+[Etap 4]
+
+```python
+def get_connection(db_path: str = DB_PATH) -> sqlite3.Connection:
+    conn = sqlite3.connect(db_path)
+    conn.execute("PRAGMA foreign_keys = ON;")
+    conn.row_factory = sqlite3.Row
+    return conn
+
+DDL_PRODUCTS = """
+CREATE TABLE IF NOT EXISTS food_products (
+    product_id INTEGER PRIMARY KEY AUTOINCREMENT,
+    shelf_id INTEGER NOT NULL,
+    name TEXT NOT NULL,
+    quantity REAL NOT NULL CHECK (quantity > 0.0),
+    unit TEXT NOT NULL CHECK (unit IN ('g', 'kg', 'ml', 'l', 'szt')),
+    exp_date TEXT NOT NULL,
+    FOREIGN KEY (shelf_id) REFERENCES pantry_shelves(shelf_id) ON DELETE CASCADE
+);
+"""
+```
+
+**Uzasadnienie wyboru**
+Fragment ten gwarantuje spójność i bezpieczeństwo danych na poziomie silnika SQLite. Ponieważ SQLite domyślnie wyłącza sprawdzanie kluczy obcych ze względów wstecznej kompatybilności, wykonanie dyrektywy PRAGMA foreign_keys = ON; w fabryce połączeń jest kluczowe przy każdej sesji. 
+
+[Etap 5]
+
+```python 
+    def _monitor_loop(self) -> None:
+        while not self._stop_event.is_set():
+            try:
+                today_str = datetime.now().strftime("%Y-%m-%d")
+
+                conn = sqlite3.connect(self._db_path, timeout=5.0)
+                conn.row_factory = sqlite3.Row
+
+                rows = conn.execute(
+                    "SELECT product_id, name, quantity, unit, exp_date FROM food_products WHERE exp_date <= ?;",
+                    (today_str,)
+                ).fetchall()
+                conn.close()
+
+                with self._lock:
+                    for row in rows:
+                        p_id = row["product_id"]
+                        p_name = row["name"]
+                        if p_id not in self._status:
+                            self._status[p_id] = p_name
+                            self._alerts.put(f"[ALERT] Produkt '{p_name}' (ID: {p_id}) jest przeterminowany!")
+
+            except Exception:
+                pass
+
+            if self._stop_event.wait(timeout=self._interval):
+                break
+```
+
+**Uzasadnienie wyboru**
+Ten fragment rozwiązuje problemy programowania wielowątkowego: wątek otwiera własne połączenie do bazy SQLite, co zapobiega błędom współdzielenia połączenia między wątkami, zastosowanie self._stop_event.wait() zamiast zwykłego time.sleep() pozwala natychmiast przerwać oczekiwanie i zamknąć aplikację bez kilkusekundowego zawieszenia.
 
 ---
 
@@ -224,6 +306,33 @@ Podaj jednostkę: x
 
 ```
 
+[Etap 4]
+### Scenariusz A: Ścieżka poprawna (Happy Path)
+* **Dane wejściowe:** Uruchomienie programu przy istniejącym pliku `pantry_stock.json`
+* **Oczekiwany i uzyskany wynik:**
+
+Stare produkty z pliku JSON automatycznie przeniosły się do bazy `smartpantry.db`, a stary plik zmienił nazwę na `pantry_stock.json.bak`.
+
+### Scenariusz B: Obsługa błędów i wartości brzegowych
+* **Dane wejściowe (błędne):** Próba zapisania w bazie produktu przypisanego do nieistniejącej półki
+* **Oczekiwany i uzyskany wynik:**
+
+Baza danych blokuje zapis i zgłasza błąd sqlite3.IntegrityError (FOREIGN KEY constraint failed), dzięki czemu w spiżarni nie pojawiają się produkty bez przypisanej półki.
+
+
+[Etap 5]
+### Scenariusz A: Ścieżka poprawna (Happy Path)
+* **Dane wejściowe:** Uruchomienie skryptu python test_worker.py
+* **Oczekiwany i uzyskany wynik:**
+
+Skrypt testowy potwierdza aktywność wątku (is_alive() == True), poprawne wykrycie zagrożonego produktu w tle i przekazanie pojedynczego komunikatu przez kolejkę queue.Queue
+
+### Scenariusz B: Obsługa błędów i wartości brzegowych
+* **Dane wejściowe (błędne):**  Wysyłanie serii produktów do kolejki i nagłe przerwanie działania programu skrótem klawiszowym
+* **Oczekiwany i uzyskany wynik:**
+Blok try...finally w main.py przechwytuje sygnał przerwania i uruchamia procedurę pipeline.shutdown() - przetwarza pozostałe elementy w kolejce aż do wartownika _STOP, bezpiecznie zamyka połączenie z bazą i wygasza wszystkie wątki bez utraty danych.
+
+
 
 ## 5. Podział Pracy w Zespole
 [Etap 1]
@@ -248,10 +357,30 @@ Podaj jednostkę: x
 
 [Etap 3]  
 * **Patryk Cisek**
-  * Odpowiedzialność za moduły: `src/models, src/test_models, menager.py`
+  * Odpowiedzialność za moduły: `src/models, src/test_models, src/menager`
   * Zaimplementowane funkcjonalności: Stworzenie klas: FoodProduct i PantryShelf, oraz utworzenie automatycznych testów jednostkowych, stworzenie klasy PantryStockMenager
   * Liczba wykonanych commitów: 6  
 * **Mateusz Garwacki**
-  * Odpowiedzialność za moduły: `src/models, src/test_menager.py`
-  * Zaimplementowane funkcjonalności: Stworzenie i implementacja niezmiennika oraz metody genreującą stan magazynu i generującą brakujące pozycje, modyfikacja klasy FoodProduct na klasę abstrakcyjną, utworzenie autotestów `test_menager.py`
+  * Odpowiedzialność za moduły: `src/models, src/test_menager`
+  * Zaimplementowane funkcjonalności: Stworzenie i implementacja niezmiennika oraz metody genreującą stan magazynu i generującą brakujące pozycje, modyfikacja klasy FoodProduct na klasę abstrakcyjną, utworzenie autotestów `test_menager`
   * Liczba wykonanych commitów: 5  
+
+[Etap 4]  
+* **Patryk Cisek**
+  * Odpowiedzialność za moduły: `src/migrate, src/test_database src/main src/database`
+  * Zaimplementowane funkcjonalności: Stworzenie skryptu przenoszącego stare dane z pliku JSON do bazy danych (z kopią `.json.bak`) oraz autotesty sprawdzające poprawność działania skryptu z bazą, zainicjowanie bazy danych do programu. Stworzenie filtru parametryzowanego, wyszukiwanie wielokrytetrialne
+  * Liczba wykonanych commitów: 4
+* **Mateusz Garwacki**
+  * Odpowiedzialność za moduły: `src/database src/menager`
+  * Zaimplementowane funkcjonalności: Zaprojektowanie schematu DLL z relacją 1:N z obsługą kluczy obcych (`PRAGMA foreign_keys = ON`), implementacja wzoraca repozytorium `PantryRepository` oraz podpięcie menagera pod bazę danych. Utworzenie raportów analityki relacyjnej oraz transakcji atomowego przeniesienia produktów między półkami
+  * Liczba wykonanych commitów: 4
+
+[Etap 5]  
+* **Patryk Cisek**
+  * Odpowiedzialność za moduły: `src/worker src/pipeline`
+  * Zaimplementowane funkcjonalności: : Stworzenie klasy ExpiryMonitorWorker uruchamiającej wątek roboczy w tle, obsługa osobnego połączenia SQLite, ochrona pamięci podręcznej przez threading.Lock, wysyłanie alertów przez queue.Queue oraz natychmiastowe wygaszanie wątku przez threading.Event. 
+  * Liczba wykonanych commitów: 2
+* **Mateusz Garwacki**
+  * Odpowiedzialność za moduły: `src/test_worker src/pipeline`
+  * Zaimplementowane funkcjonalności: Napisanie automatycznych testów współbieżnych w test_worker.py sprawdzających start wątku, kolejkowanie powiadomień bez duplikatów oraz czas zamykania poniżej 0.5 s, Utworzenie klasy `SmartPantryPipeline`
+  * Liczba wykonanych commitów: 2

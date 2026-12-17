@@ -32,25 +32,24 @@ class PantryStockManager:
         else:
             shelf_id = dict(shelves[0])["shelf_id"]
 
+        data = product.to_dict()
         with self._conn:
             self._conn.execute(
                 """
-                INSERT INTO food_products (
-                    shelf_id, name, quantity, unit, exp_date, 
-                    type, weight, storage_temp, max_humidity
-                )
+                INSERT INTO food_products (shelf_id, name, quantity, unit, exp_date,
+                                           type, weight, storage_temp, max_humidity)
                 VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?);
                 """,
                 (
                     shelf_id,
-                    product.name,
-                    product.quantity,
-                    product.unit,
-                    product.exp_date,
-                    product.type,
-                    product.weight,
-                    product.storage_temp,
-                    product.max_humidity,
+                    data["name"],
+                    data["quantity"],
+                    data["unit"],
+                    data["exp_date"],
+                    data.get("type", "dry"),
+                    data.get("weight", 0.0),
+                    data.get("storage_temp"),
+                    data.get("max_humidity"),
                 ),
             )
 

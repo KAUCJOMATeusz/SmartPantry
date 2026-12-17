@@ -4,15 +4,12 @@
     <option name="autoReloadType" value="SELECTIVE" />
   </component>
   <component name="ChangeListManager">
-    <list default="true" id="159007ec-0492-4d74-ac58-503faa73c555" name="Changes" comment="test">
-      <change afterPath="$PROJECT_DIR$/pytest.ini" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/src/test_pipeline.py" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/tests/test_pipeline.py" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/.idea/SmartPantry.iml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/SmartPantry.iml" afterDir="false" />
+    <list default="true" id="159007ec-0492-4d74-ac58-503faa73c555" name="Changes" comment="test_pipeline">
+      <change afterPath="$PROJECT_DIR$/tests/test_menager.py" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/tests/test_models.py" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/workspace.xml" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/data/smartpantry.db" beforeDir="false" afterPath="$PROJECT_DIR$/src/data/smartpantry.db" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/main.py" beforeDir="false" afterPath="$PROJECT_DIR$/src/main.py" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/pipeline.py" beforeDir="false" afterPath="$PROJECT_DIR$/src/pipeline.py" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/SPRAWOZDANIE.md" beforeDir="false" afterPath="$PROJECT_DIR$/SPRAWOZDANIE.md" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/menager.py" beforeDir="false" afterPath="$PROJECT_DIR$/src/menager.py" afterDir="false" />
     </list>
     <option name="SHOW_DIALOG" value="false" />
     <option name="HIGHLIGHT_CONFLICTS" value="true" />
@@ -56,20 +53,20 @@
       <entry key="MS100" value="1.0" />
       <entry key="MS500" value="1.0" />
       <entry key="S2" value="1.0" />
-      <entry key="S5" value="1.0" />
-      <entry key="S10" value="1.0" />
-      <entry key="S30" value="1.0" />
-      <entry key="S60" value="1.0" />
-      <entry key="M2" value="1.0" />
-      <entry key="M5" value="1.0" />
-      <entry key="M10" value="1.0" />
-      <entry key="M15" value="1.0" />
-      <entry key="M30" value="1.0" />
-      <entry key="H1" value="1.0" />
-      <entry key="H2" value="1.0" />
-      <entry key="H4" value="1.0" />
-      <entry key="D1" value="1.0" />
-      <entry key="W1" value="1.0" />
+      <entry key="S5" value="1.0000000000000238" />
+      <entry key="S10" value="1.0000003007224034" />
+      <entry key="S30" value="1.016799350039968" />
+      <entry key="S60" value="1.2590694937852767" />
+      <entry key="M2" value="2.0178264914385498" />
+      <entry key="M5" value="3.3136098431939867" />
+      <entry key="M10" value="4.042093108231333" />
+      <entry key="M15" value="4.332737421391102" />
+      <entry key="M30" value="4.651154924133039" />
+      <entry key="H1" value="4.821598478518672" />
+      <entry key="H2" value="4.909781664913126" />
+      <entry key="H4" value="4.9546335280012" />
+      <entry key="D1" value="4.992402934827416" />
+      <entry key="W1" value="4.9989138203976715" />
     </decayedCancelled>
     <decayedSelected>
       <entry key="MS100" value="0.0" />
@@ -94,20 +91,20 @@
       <entry key="MS100" value="0.5358867312681466" />
       <entry key="MS500" value="0.8827029962906549" />
       <entry key="S2" value="0.969289816935065" />
-      <entry key="S5" value="0.9876008614453725" />
-      <entry key="S10" value="0.9937810933225548" />
-      <entry key="S30" value="0.9979227189990506" />
-      <entry key="S60" value="0.998960819551523" />
-      <entry key="M2" value="0.9994802747185775" />
-      <entry key="M5" value="0.9997920774647191" />
-      <entry key="M10" value="0.9998960333278251" />
-      <entry key="M15" value="0.9999306876841536" />
-      <entry key="M30" value="0.9999653432415313" />
-      <entry key="H1" value="0.9999826714706267" />
-      <entry key="H2" value="0.9999913356977783" />
-      <entry key="H4" value="0.9999956678395053" />
-      <entry key="D1" value="0.9999992779719475" />
-      <entry key="W1" value="0.9999998968531034" />
+      <entry key="S5" value="0.9876008614453909" />
+      <entry key="S10" value="0.9937813629821783" />
+      <entry key="S30" value="1.0141764356893344" />
+      <entry key="S60" value="1.2538914757008683" />
+      <entry key="M2" value="2.00924486648608" />
+      <entry key="M5" value="3.306109391993106" />
+      <entry key="M10" value="4.03720306502981" />
+      <entry key="M15" value="4.329174566416453" />
+      <entry key="M30" value="4.649207712167941" />
+      <entry key="H1" value="4.820580521088692" />
+      <entry key="H2" value="4.90926121555629" />
+      <entry key="H4" value="4.954370386536062" />
+      <entry key="D1" value="4.992358668576857" />
+      <entry key="W1" value="4.9989074865673695" />
     </decayedShown>
   </component>
   <component name="ProblemsViewState">
@@ -540,7 +537,15 @@
       <option name="project" value="LOCAL" />
       <updated>1796562479917</updated>
     </task>
-    <option name="localTasksCounter" value="30" />
+    <task id="LOCAL-00030" summary="test_pipeline">
+      <option name="closed" value="true" />
+      <created>1797527960515</created>
+      <option name="number" value="00030" />
+      <option name="presentableId" value="LOCAL-00030" />
+      <option name="project" value="LOCAL" />
+      <updated>1797527960515</updated>
+    </task>
+    <option name="localTasksCounter" value="31" />
     <servers />
   </component>
   <component name="TypeScriptGeneratedFilesManager">
@@ -573,7 +578,6 @@
     </option>
   </component>
   <component name="VcsManagerConfiguration">
-    <MESSAGE value="Dodanie print.menu" />
     <MESSAGE value="Dodanie funkcji main i uzycie match, funkcja zawiera place holdery" />
     <MESSAGE value="zmienilem nazwe pierwszego elemenru w liscie" />
     <MESSAGE value="walidacja float" />
@@ -598,7 +602,8 @@
     <MESSAGE value="poprawki" />
     <MESSAGE value="live patching" />
     <MESSAGE value="test" />
-    <option name="LAST_COMMIT_MESSAGE" value="test" />
+    <MESSAGE value="test_pipeline" />
+    <option name="LAST_COMMIT_MESSAGE" value="test_pipeline" />
   </component>
   <component name="com.intellij.coverage.CoverageDataManagerImpl">
     <SUITE FILE_PATH="coverage/SmartPantry$storage.coverage" NAME="storage Coverage Results" MODIFIED="1792930611011" SOURCE_PROVIDER="com.intellij.coverage.DefaultCoverageFileProvider" RUNNER="coverage.py" COVERAGE_BY_TEST_ENABLED="false" COVERAGE_TRACING_ENABLED="false" WORKING_DIRECTORY="$PROJECT_DIR$/src" />
